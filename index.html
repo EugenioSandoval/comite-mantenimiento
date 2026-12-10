@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fichas de mantenimiento 2027</title>
+<title>Mantenimiento Salón del Reino y Vivienda</title>
 <meta name="claude:search" content="Calendario mensual de fichas de mantenimiento de un salón y una vivienda. Se elige el mes, el recinto y la congregación a cargo, y cada ficha muestra su frecuencia, su responsable y un botón para abrir el documento. Incluye una vista del año completo en forma de grilla. Parecido a un tablero de órdenes de trabajo.">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#045a6c"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 header{background:var(--pri);color:#fff;padding:22px max(5vw,16px) 0}
 h1{font-size:clamp(26px,5vw,40px);line-height:1.05;margin:0 0 4px;text-wrap:balance}
-.sub{margin:0 0 16px;opacity:.85}
+.addr{margin:0 0 6px;font-weight:600}.sub{margin:0 0 16px;opacity:.85}
 .months{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}
 .months button{flex:none;scroll-snap-align:start;min-width:56px;height:44px;border:1px solid #ffffff55;background:transparent;color:#fff;border-radius:22px;font:600 15px inherit;font-family:inherit;cursor:pointer;position:relative}
 .months button[aria-pressed=true]{background:#fff;color:var(--pri)}
@@ -48,7 +48,7 @@ th{font-size:13px;color:var(--mute)}
 tr.sec td{background:light-dark(#eaf2f3,#183139);font-weight:700}
 footer{font-size:13px;color:var(--mute);margin-top:20px}
 </style></head><body>
-<header><h1>Fichas de mantenimiento 2027</h1><p class="sub">Salón del Reino y vivienda. Elige el mes para ver qué toca y quién lo hace.</p><nav class="months" id="months" aria-label="Meses"></nav></header>
+<header><h1>Mantenimiento Salón del Reino y Vivienda</h1><p class="addr">Purén 586, Chillán, Región de Ñuble.</p><p class="sub">Salón del Reino y vivienda. Elige el mes para ver qué toca y quién lo hace.</p><nav class="months" id="months" aria-label="Meses"></nav></header>
 <main>
 <div class="bar"><div class="seg" id="seg" role="group" aria-label="Recinto"><button data-r="Salón">Salón</button><button data-r="Vivienda">Vivienda</button><button data-r="">Ambos</button></div>
 <select id="who" aria-label="Responsable"><option value="">Todos los responsables</option></select><select id="cong" aria-label="Congregación"><option value="">Todas las congregaciones</option><option>Quilmo</option><option>Criollo Haitiano</option></select></div>
