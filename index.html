@@ -48,7 +48,7 @@ th{font-size:13px;color:var(--mute)}
 tr.sec td{background:light-dark(#eaf2f3,#183139);font-weight:700}
 footer{font-size:13px;color:var(--mute);margin-top:20px}
 </style></head><body>
-<header><h1>Mantenimiento Salón del Reino y Vivienda</h1><p class="addr">Purén 586, Chillán, Región de Ñuble.</p><p class="uso">(Solo para uso del Comité de mantenimiento)</p><p class="sub">Salón del Reino y vivienda. Elige el mes para ver qué toca y quién lo hace.</p><nav class="months" id="months" aria-label="Meses"></nav><div class="mleg"><span><i style="background:#ffd27a;color:#3a2600">n</i>Fichas</span><span><i style="background:#b9e3ff;color:#0b3550">n</i>Trabajos adicionales</span></div></header>
+<header><h1 id="tit">Mantenimiento Salón del Reino y Vivienda</h1><p class="addr" id="dir">Purén 586, Chillán, Región de Ñuble.</p><p class="uso" id="nota">(Solo para uso del Comité de mantenimiento)</p><p class="sub" id="subt">Salón del Reino y vivienda. Elige el mes para ver qué toca y quién lo hace.</p><nav class="months" id="months" aria-label="Meses"></nav><div class="mleg"><span><i style="background:#ffd27a;color:#3a2600">n</i>Fichas</span><span><i style="background:#b9e3ff;color:#0b3550">n</i>Trabajos adicionales</span></div></header>
 <main>
 <form class="login" id="loginbox" hidden><label for="code"><b>Ingresa tu código de acceso</b></label><input id="code" autocomplete="off" inputmode="text" required><button type="submit">Entrar</button><p class="err" id="lerr"></p><p style="font-size:.85em;opacity:.8">Si no tienes código, pídelo al coordinador del comité de mantenimiento.</p></form>
 <p class="hola" id="hola" hidden></p><datalist id="personas"></datalist>
@@ -146,6 +146,8 @@ $('list').addEventListener('submit',e=>{e.preventDefault();const f=e.target,[r,f
  const h=waLink(t,waMsg(n,tarea(d),st.m,d.u));OPEN='';render();if(h)window.open(h,'_blank','noopener')});
 $('loginbox').addEventListener('submit',e=>{e.preventDefault();const c=$('code').value.trim();if(c)entrar(c)});
 $('salir').addEventListener('click',()=>{localStorage.removeItem(KEY);location.href=location.pathname});
+hoja('Configuración').then(R=>{const cf={};R.slice(1).forEach(r=>{if(r[0])cf[r[0].trim().toLowerCase()]=r.length>1?(r[1]||'').trim():''});
+ const put=(id,k)=>{if(k in cf){$(id).textContent=cf[k];$(id).hidden=!cf[k]}};put('tit','título');put('dir','dirección');put('nota','nota');put('subt','subtítulo');if(cf['título'])document.title=cf['título']});
 {const q=new URLSearchParams(location.search).get('c'),c=(q||localStorage.getItem(KEY)||'').trim();if(q)history.replaceState(null,'',location.pathname);if(c)entrar(c);else pedir()}
 }
 </script></body></html>
