@@ -28,7 +28,7 @@ main{max-width:1000px;margin:0 auto;padding:18px max(5vw,16px) 40px}
 .seg button[aria-pressed=true]{background:var(--pri2);color:light-dark(#fff,#04252c)}
 select{height:44px;font:16px inherit;font-family:inherit;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 10px}
 button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ffb547;outline-offset:2px}
-h2{font-size:22px;margin:4px 0 4px}.cg{margin:0 0 12px;color:var(--mute)}.cg b{color:var(--ink)}.months button.off{opacity:.4}
+h2{font-size:22px;margin:4px 0 4px}.cg{margin:0 0 12px;color:var(--mute)}.cg b{color:var(--ink)}.months button i.ad{right:auto;left:-2px;background:#b9e3ff;color:#0b3550}.months button.off{opacity:.4}.mleg{margin:-8px 0 10px;font-size:12px;color:#fff;opacity:.9;display:flex;gap:14px}.mleg i{display:inline-block;min-width:16px;border-radius:8px;font:700 10px/16px system-ui;font-style:normal;text-align:center;margin-right:4px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mute)}
@@ -48,7 +48,7 @@ th{font-size:13px;color:var(--mute)}
 tr.sec td{background:light-dark(#eaf2f3,#183139);font-weight:700}
 footer{font-size:13px;color:var(--mute);margin-top:20px}
 </style></head><body>
-<header><h1>Mantenimiento Salón del Reino y Vivienda</h1><p class="addr">Purén 586, Chillán, Región de Ñuble.</p><p class="uso">(Solo para uso del Comité de mantenimiento)</p><p class="sub">Salón del Reino y vivienda. Elige el mes para ver qué toca y quién lo hace.</p><nav class="months" id="months" aria-label="Meses"></nav></header>
+<header><h1>Mantenimiento Salón del Reino y Vivienda</h1><p class="addr">Purén 586, Chillán, Región de Ñuble.</p><p class="uso">(Solo para uso del Comité de mantenimiento)</p><p class="sub">Salón del Reino y vivienda. Elige el mes para ver qué toca y quién lo hace.</p><nav class="months" id="months" aria-label="Meses"></nav><div class="mleg"><span><i style="background:#ffd27a;color:#3a2600">n</i>Fichas</span><span><i style="background:#b9e3ff;color:#0b3550">n</i>Trabajos adicionales</span></div></header>
 <main>
 <form class="login" id="loginbox" hidden><label for="code"><b>Ingresa tu código de acceso</b></label><input id="code" autocomplete="off" inputmode="text" required><button type="submit">Entrar</button><p class="err" id="lerr"></p><p style="font-size:.85em;opacity:.8">Si no tienes código, pídelo al coordinador del comité de mantenimiento.</p></form>
 <p class="hola" id="hola" hidden></p><datalist id="personas"></datalist>
@@ -61,7 +61,9 @@ footer{font-size:13px;color:var(--mute);margin-top:20px}
 <script>
 {
 const M=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],MF=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-const SHEET='1ewxHi_5G7WMm2sR2et9OlJ20CI2X-u-3xouce35Wl6g',ANIO=2027;/* planilla del comité y año del calendario */
+const SHEET='1ewxHi_5G7WMm2sR2et9OlJ20CI2X-u-3xouce35Wl6g',ANIO=2027;
+/* Formulario de Google que guarda las asignaciones en la planilla */
+const FORM={url:'',mes:'',recinto:'',ficha:'',nombre:'',celular:'',hoja:'Respuestas de formulario 1'};/* planilla del comité y año del calendario */
 let D=[];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let TEL={},A=[],COM=false,CODE='',OPEN='',LOC={};try{LOC=JSON.parse(localStorage.getItem('asig27')||'{}')}catch(e){}let C=Array(12).fill('');let X=[];/* trabajos adicionales *//* congregación a cargo de cada mes */
@@ -82,10 +84,10 @@ const tarea=d=>(d.c&&!/^Incluido/.test(d.c)?d.c+' ':'')+d.n+(d.r===J?' (Salón d
 const asgOf=(d,mi)=>LOC[mi+'|'+d.r+'|'+d.n]||A.find(a=>a.mi===mi&&a.r===d.r&&a.f===d.n);
 function asgBox(d,a){if(!COM)return'';const id=d.r+'|'+d.n;
  if(OPEN!==id)return `<div class="asg"><button class="lk" data-open="${esc(id)}">${a?'Cambiar asignación':'Asignar a una persona'}</button></div>`;
- return `<form class="af" data-id="${esc(id)}"><input name="n" placeholder="Nombre" list="personas" value="${esc(a?a.n:'')}" required><input name="t" type="tel" inputmode="tel" pattern="[+0-9 ]{8,16}" title="Celular de 9 dígitos, ej. 989169286" placeholder="Celular (ej. 989169286)" value="${esc(a?a.t:'')}" required><div class="bt"><button class="ok" type="submit">Enviar por WhatsApp</button>${a?'<button class="q" type="button" data-quitar="1">Quitar</button>':''}<button type="button" data-cerrar="1">Cancelar</button></div><small style="opacity:.75">Queda guardado en este equipo. Para que lo vea todo el comité, anótalo en la hoja <a href="https://docs.google.com/spreadsheets/d/${SHEET}/edit#gid=2004" target="_blank" rel="noopener">Asignaciones</a>.</small></form>`}
+ return `<form class="af" data-id="${esc(id)}"><input name="n" placeholder="Nombre" list="personas" value="${esc(a?a.n:'')}" required><input name="t" type="tel" inputmode="tel" pattern="[+0-9 ]{8,16}" title="Celular de 9 dígitos, ej. 989169286" placeholder="Celular (ej. 989169286)" value="${esc(a?a.t:'')}" required><div class="bt"><button class="ok" type="submit">Enviar por WhatsApp</button>${a?'<button class="q" type="button" data-quitar="1">Quitar</button>':''}<button type="button" data-cerrar="1">Cancelar</button></div>${FORM.url?'<small style="opacity:.75">Se guarda en la planilla y lo ve todo el comité.</small>':`<small style="opacity:.75">Queda guardado en este equipo. Para que lo vea todo el comité, anótalo en la hoja <a href="https://docs.google.com/spreadsheets/d/${SHEET}/edit#gid=2004" target="_blank" rel="noopener">Asignaciones</a>.</small>`}</form>`}
 function render(){
  const mb=document.getElementById('months');
- mb.innerHTML=M.map((m,i)=>{const n=mine(i)?D.filter(d=>vis(d)&&d.m.includes(i)).length+X.filter(x=>x.mi===i&&vis(x)).length:0;return `<button data-m="${i}" class="${mine(i)?'':'off'}" aria-pressed="${i===st.m}">${m}${n?`<i>${n}</i>`:''}</button>`}).join('');
+ mb.innerHTML=M.map((m,i)=>{const nf=mine(i)?D.filter(d=>vis(d)&&d.m.includes(i)).length:0,nx=mine(i)?X.filter(x=>x.mi===i&&vis(x)).length:0;return `<button data-m="${i}" class="${mine(i)?'':'off'}" aria-pressed="${i===st.m}" aria-label="${MF[i]}: ${nf} fichas, ${nx} trabajos adicionales">${m}${nf?`<i title="Fichas">${nf}</i>`:''}${nx?`<i class="ad" title="Trabajos adicionales">${nx}</i>`:''}</button>`}).join('');
  document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===st.r));
  const ws=[...new Set(D.concat(X).map(d=>d.p).filter(Boolean))].sort();
  const sel=document.getElementById('who');sel.innerHTML='<option value="">Todos los responsables</option>'+ws.map(w=>`<option${w===st.p?' selected':''}>${esc(w)}</option>`).join('');
@@ -122,19 +124,24 @@ function entrar(code){CODE=code;$('msg').textContent='Cargando datos…';
   if(!m){localStorage.removeItem(KEY);pedir(R.length?'Código no válido. Revisa que esté bien escrito.':'No se pudo revisar el código. Revisa tu conexión.');return}
   localStorage.setItem(KEY,code);COM=true;document.body.classList.remove('locked');$('loginbox').hidden=true;
   $('hola').hidden=false;$('hola').textContent=`Hola, ${m[0]}. Puedes asignar fichas y enviarlas por WhatsApp.`;
-  Promise.all(['Datos','Trabajos adicionales','Congregaciones','Asignaciones'].map(hoja)).then(([d,x,c,as])=>{
+  Promise.all(['Datos','Trabajos adicionales','Congregaciones','Asignaciones',FORM.hoja].map(hoja)).then(([d,x,c,as,fr])=>{
    setD(d);setX(x);C=Array(12).fill('');setC(c);
    A=as.slice(1).filter(r=>M.indexOf((r[0]||'').trim())>=0&&r[2]).map(r=>({mi:M.indexOf(r[0].trim()),r:(r[1]||'').trim(),f:(r[2]||'').trim(),n:(r[3]||'').trim(),t:(r[4]||'').trim()}));
+   if(FORM.url){const k=a=>a.mi+'|'+a.r+'|'+a.f,mp={};A.forEach(a=>mp[k(a)]=a);fr.slice(1).forEach(r=>{const mi=M.indexOf((r[1]||'').trim());if(mi<0||!r[3])return;const a={mi,r:(r[2]||'').trim(),f:(r[3]||'').trim(),n:(r[4]||'').trim(),t:(r[5]||'').trim()};if(a.n)mp[k(a)]=a;else delete mp[k(a)]});A=Object.values(mp);LOC={};guardarLoc()}
    TEL={};A.concat(Object.values(LOC)).forEach(a=>{if(a.n&&a.t)TEL[nrm(a.n)]=a.t});
    $('personas').innerHTML=[...new Set(Object.values(LOC).map(a=>a.n).concat(A.map(a=>a.n),D.map(d=>d.p)))].filter(Boolean).map(n=>`<option value="${esc(n)}">`).join('');
    $('msg').textContent=D.length?'':'No se pudieron cargar los datos. Revisa tu conexión o avisa al comité de mantenimiento.';render()})})}
 const guardarLoc=()=>{try{localStorage.setItem('asig27',JSON.stringify(LOC))}catch(e){}};
+function registrar(mi,r,f,n,t){const k=mi+'|'+r+'|'+f;if(FORM.url){A=A.filter(a=>!(a.mi===mi&&a.r===r&&a.f===f));if(n)A.push({mi,r,f,n,t});
+  const b=new URLSearchParams();b.append(FORM.mes,M[mi]);b.append(FORM.recinto,r);b.append(FORM.ficha,f);b.append(FORM.nombre,n);b.append(FORM.celular,t);
+  fetch(FORM.url.replace(/\/viewform.*$/,'/formResponse'),{method:'POST',mode:'no-cors',body:b}).catch(()=>{})}
+ else{if(n)LOC[k]={mi,r,f,n,t};else delete LOC[k];guardarLoc()}}
 $('list').addEventListener('click',e=>{const t=e.target;if(t.dataset.open!=null){OPEN=t.dataset.open;render();const f=document.querySelector('form.af input');f&&f.focus()}
  else if(t.dataset.cerrar){OPEN='';render()}
- else if(t.dataset.quitar){delete LOC[st.m+'|'+OPEN];guardarLoc();OPEN='';render()}});
+ else if(t.dataset.quitar){const [r,f]=OPEN.split('|');registrar(st.m,r,f,'','');OPEN='';render()}});
 $('list').addEventListener('input',e=>{if(e.target.name==='n'){const t=TEL[nrm(e.target.value)],c=e.target.form.elements.t;if(t&&!c.value)c.value=t}});
 $('list').addEventListener('submit',e=>{e.preventDefault();const f=e.target,[r,fi]=f.dataset.id.split('|'),n=f.elements.n.value.trim(),t=f.elements.t.value.trim();
- const d=D.find(x=>x.r===r&&x.n===fi);if(!d)return;LOC[st.m+'|'+r+'|'+fi]={mi:st.m,r,f:fi,n,t};TEL[nrm(n)]=t;guardarLoc();
+ const d=D.find(x=>x.r===r&&x.n===fi);if(!d)return;registrar(st.m,r,fi,n,t);TEL[nrm(n)]=t;
  const h=waLink(t,waMsg(n,tarea(d),st.m,d.u));OPEN='';render();if(h)window.open(h,'_blank','noopener')});
 $('loginbox').addEventListener('submit',e=>{e.preventDefault();const c=$('code').value.trim();if(c)entrar(c)});
 $('salir').addEventListener('click',()=>{localStorage.removeItem(KEY);location.href=location.pathname});
