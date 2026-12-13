@@ -147,6 +147,32 @@ body:not([data-v=docs]) .docs{display:none}
 }
 body.fopen .side .filt{display:block!important}
 @media (min-width:900px){#fbtn,#fa2{display:none}}
+#print{display:none}
+@media print{@page{size:letter;margin:12mm}
+ body{background:#fff!important;color:#10282e!important;padding:0!important}
+ body>*:not(#print){display:none!important}
+ #print{display:block;font:12.5px/1.4 "Source Sans 3",system-ui,sans-serif;color:#10282e}
+ #print *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #print .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:3px solid #045a6c;padding-bottom:6px;margin-bottom:10px}
+ #print h1{margin:0;font-size:21px;color:#045a6c}#print .hd small{display:block;color:#53686d;font-size:11px}#print .t{font-size:15px;font-weight:800;white-space:nowrap}
+ #print section{break-inside:avoid;margin-bottom:12px}
+ #print .mh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;background:#eef4f5;border-radius:6px;padding:5px 9px;margin-bottom:4px}
+ #print .mh h2{margin:0 auto 0 0;font-size:16px}#print .mh span{font-size:11.5px}
+ #print .pill{display:inline-block;padding:0 7px;border-radius:8px;color:#fff;font-weight:700;font-size:11px;background:#8a9a9e}
+ #print .pill.q{background:#0b8a6b}#print .pill.ch{background:#7a4cc2}#print .pill.am{background:#2c6f9e}
+ #print table{width:100%;border-collapse:collapse;font-size:12px}
+ #print th{text-align:left;font-size:10.5px;color:#53686d;border-bottom:1px solid #c9d6d9;padding:3px 5px}
+ #print td,#print th{text-align:left;white-space:normal;min-width:0}
+ #print td{border-bottom:1px solid #e3ebed;padding:4px 5px;vertical-align:top}
+ #print td.c{font-weight:700;color:#045a6c;width:44px}#print td.p{width:150px}#print td.p i{color:#a06a00;font-style:normal}#print td.k{width:66px;text-align:center!important}
+ #print .box{display:inline-block;width:12px;height:12px;border:1.5px solid #6c7f84;border-radius:2px}
+ #print .ln{display:inline-block;width:56px;border-bottom:1px solid #9aabaf;height:11px}
+ #print tr.sec td{background:#f6f9f9;font-weight:700;font-size:11px;color:#53686d;padding:2px 5px}
+ #print .jt{color:#b4500a;font-size:10.5px;font-weight:700}
+ #print .ta{font-size:11.5px;margin-top:4px;padding:4px 7px;border-left:3px solid #f2a81d;background:#fffaf0}
+ #print .free{font-size:12px;color:#0b6b4f;background:#eaf7f0;border-radius:6px;padding:5px 9px}
+ #print .ft{margin-top:8px;border-top:1px solid #c9d6d9;padding-top:5px;font-size:10.5px;color:#53686d;display:flex;justify-content:space-between;gap:10px}
+}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style><script>try{const t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script></head><body>
 <header><div class="hd"><div><h1 id="tit">Mantenimiento Salón del Reino y Vivienda</h1><p class="addr" id="dir">Purén 586, Chillán, Región de Ñuble.</p><p class="uso" id="nota">(Solo para uso del Comité de mantenimiento)</p><p class="sub" id="subt">Elige el mes para ver qué toca y quién lo hace.</p><p class="hola" id="hola" hidden><span id="holat"></span><button id="salir" type="button">Salir</button><button id="inst" type="button" hidden>Instalar app</button></p></div>
@@ -161,7 +187,7 @@ body.fopen .side .filt{display:block!important}
 <details class="filt" id="filt"><summary>Filtros <small class="fa" id="fa1"></small></summary><div><select id="who" aria-label="Responsable"><option value="">Todos los responsables</option></select><select id="cong" aria-label="Congregación"><option value="">Todas las congregaciones</option><option>Quilmo</option><option>Criollo Haitiano</option></select></div></details></aside>
 <div class="mainc"><div class="seg" id="seg2" role="group" aria-label="Recinto" style="margin-bottom:10px"><button data-r="Salón">Salón</button><button data-r="Vivienda">Vivienda</button><button data-r="">Ambos</button></div>
 <p class="msg" id="msg" role="status">Cargando datos…</p>
-<div class="mhead"><h2 id="title"></h2><button class="chip" id="hoy" type="button">Este mes</button><button class="chip" id="fbtn" type="button">Filtros</button><small class="fa" id="fa2"></small></div>
+<div class="mhead"><h2 id="title"></h2><button class="chip" id="hoy" type="button">Este mes</button><button class="chip" id="imp" type="button" title="Imprimir el trimestre de este mes con los filtros activos">Imprimir trimestre</button><button class="chip" id="fbtn" type="button">Filtros</button><small class="fa" id="fa2"></small></div>
 <div class="sum" id="sum"></div>
 <div class="grid" id="list"></div>
 <h2 class="xh">Trabajos adicionales</h2><div id="extra"></div>
@@ -172,6 +198,7 @@ body.fopen .side .filt{display:block!important}
 </main>
 <nav class="nav" id="nav" role="tablist"><button role="tab" data-v="cal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Mes</button><button role="tab" data-v="anio"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Año</button><button role="tab" data-v="docs"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg>Documentos</button></nav>
 <dialog id="ios"><form method="dialog"><div class="grab"></div><h3>Instalar en iPhone</h3><p style="margin:0">1. Toca el botón <b>Compartir</b> de Safari (cuadrado con flecha hacia arriba).<br>2. Elige <b>Agregar a inicio</b>.<br>3. Toca <b>Agregar</b>. El ícono queda en tu pantalla de inicio.</p><button class="btn" value="ok">Entendido</button></form></dialog>
+<div id="print" aria-hidden="true"></div>
 <dialog id="visor"><div class="vh"><b id="vt"></b><a id="vext" target="_blank" rel="noopener">Abrir aparte</a><button class="btn o" id="vx" type="button">Cerrar</button></div><iframe id="vf" title="Documento" allow="autoplay"></iframe></dialog>
 <dialog id="sheet"><form id="af" method="dialog"><div class="grab"></div><h3 id="aft"></h3><label>Nombre<input name="n" list="personas" autocomplete="off" required></label><label>Celular<input name="t" type="tel" inputmode="tel" pattern="[+0-9 ]{8,16}" title="Celular de 9 dígitos, ej. 989169286" placeholder="Ej. 989169286" required></label><div class="prev" id="afp"></div><div class="dbt"><button class="btn wa" type="submit" value="ok">Enviar por WhatsApp</button><button class="btn o" type="button" id="afc">Cancelar</button></div><button class="lk qt" type="button" id="afq" hidden>Quitar asignación</button><small id="afn" style="color:var(--mute)"></small></form></dialog>
 <script>
@@ -308,5 +335,17 @@ hoja('Configuración').then(R=>{const cf={};R.slice(1).forEach(r=>{if(r[0])cf[r[
 {const ver=(t,u)=>{$('vt').textContent=t;$('vext').href=u;$('vf').src=u;$('visor').showModal()};
  document.addEventListener('click',e=>{const a=e.target.closest('a[data-ver]');if(!a||!/\/preview$/.test(a.href))return;e.preventDefault();ver(a.dataset.ver,a.href)});
  $('vx').addEventListener('click',()=>$('visor').close());$('visor').addEventListener('close',()=>{$('vf').src='about:blank'});}
+
+function imprimir(){const t=Math.floor(st.m/3),ms=[t*3,t*3+1,t*3+2],viv=st.r==='Vivienda',hoy=new Date();
+ const pl=v=>`<span class="pill ${CL(v)}">${esc(v?CN(v):'Por definir')}</span>`;
+ const row=d=>{const a=asgOf(d,d._m),n=a?a.n:d.p;return `<tr><td class="c">${esc(d.c)}</td><td>${esc(d.n)}${d.r===J?' <span class="jt">· salón y vivienda</span>':''}</td><td class="p">${n?esc(n):'<i>sin asignar</i> <span class="ln"></span>'}</td><td class="k"><span class="ln" style="width:44px"></span></td><td class="k"><span class="box"></span></td></tr>`};
+ const fil=[st.r?'Recinto: '+st.r:'Recinto: salón y vivienda',st.p&&'Responsable: '+st.p,st.g&&'Congregación: '+st.g].filter(Boolean).join(' · ');
+ const mes=m=>{const fin=new Date(ANIO,m+1,0).getDate(),own=mine(m),L=own?D.filter(d=>vis(d)&&d.m.includes(m)).map(d=>Object.assign({},d,{_m:m})):[];
+  const S=L.filter(d=>d.r!=='Vivienda'),V=L.filter(d=>d.r==='Vivienda'),XL=X.filter(x=>x.mi===m&&vis(x)&&own),n0=nF(m);
+  const tab=S.length||V.length?`<table><thead><tr><th>Código</th><th>Ficha</th><th>Responsable</th><th style="text-align:center">Fecha</th><th style="text-align:center">Hecho</th></tr></thead><tbody>${S.length&&!viv?`<tr class="sec"><td colspan="5">Salón del Reino</td></tr>`:''}${S.map(row).join('')}${V.length?`<tr class="sec"><td colspan="5">Vivienda (superintendente de circuito)</td></tr>${V.map(row).join('')}`:''}</tbody></table>`:(!n0?'<div class="free">✅ Mes sin fichas de mantenimiento.</div>':!own?`<div class="free" style="background:#f3f5f6;color:#53686d">Las fichas de este mes están a cargo de ${esc(C[m])}.</div>`:'<div class="free" style="background:#f3f5f6;color:#53686d">No hay fichas con los filtros elegidos.</div>');
+  return `<section><div class="mh"><h2>${MF[m]}</h2><span>📋 Fichas: ${!n0?'—':viv&&D.some(d=>d.r==='Vivienda'&&d.m.includes(m))?'Superintendente de circuito':pl(C[m])}</span>${viv?'':`<span>🧹 Limpieza: ${LIM[m]==='Ninguna'?'Ninguna':pl(LIM[m])}${LIMN[m]&&!/^todo el mes/i.test(LIMN[m])?' · '+esc(LIMN[m]):''}</span>`}<span>Plazo: 1 al ${fin} de ${MF[m].toLowerCase()}</span></div>${tab}${XL.map(x=>`<div class="ta"><b>Trabajo adicional:</b> ${esc(x.n)} (${esc(x.r)}) · Responsable: ${x.p?esc(x.p):'sin asignar'}${x.o?' · '+esc(x.o):''}</div>`).join('')}</section>`};
+ $('print').innerHTML=`<div class="hd"><div><h1>Programa de mantenimiento</h1><small>${esc($('tit').textContent)} · ${esc($('dir').textContent)}</small><small>${esc(fil)}</small></div><div class="t">${MF[ms[0]]} – ${MF[ms[2]]} ${ANIO}</div></div>${ms.map(mes).join('')}<div class="ft"><span>Q = Quilmo · CH = Criollo Haitiano · Al terminar una ficha, anotar la fecha y avisar al comité.</span><span>Impreso el ${hoy.getDate()}-${hoy.getMonth()+1}-${hoy.getFullYear()}</span></div>`;
+ print()}
+$('imp').addEventListener('click',imprimir);
 }
 </script></body></html>
