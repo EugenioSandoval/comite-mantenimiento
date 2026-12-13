@@ -40,7 +40,9 @@ main{max-width:1240px;margin:0 auto;padding:16px max(4vw,16px) 32px}
 .seg button{flex:1;height:40px;border:0;background:none;border-radius:9px;font-weight:700;color:var(--mute);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--pri2);box-shadow:0 1px 3px #0002}
 .filt summary{cursor:pointer;font-weight:700;color:var(--pri2);list-style:none;padding:6px 0}.filt summary::-webkit-details-marker{display:none}
-.filt summary::after{content:" ▾"}.filt[open] summary::after{content:" ▴"}
+.filt summary::after{content:" ▾";order:-1}.filt[open] summary::after{content:" ▴"}
+.side .filt{order:1}.side .yblk{order:2}
+.fa{font-size:12px;font-weight:400;color:var(--mute)}.filt summary .fa{margin-left:4px}.filt[open] .fa,body.fopen #fa2{display:none}#fa2{flex-basis:100%;margin-top:-4px}
 .filt div{display:grid;gap:8px;margin-top:6px}
 select{height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 10px;width:100%}
 .mhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
@@ -131,7 +133,7 @@ body:not([data-v=docs]) .docs{display:none}
  .side .filt,.side .seg{display:none}
  body[data-v=anio] .side .seg{display:flex}
  body[data-v=anio] .side .filt{display:block}
- .side .filt{order:1}.side .yblk{order:2}
+
 }
 @media (min-width:900px){
  body{padding-bottom:0}.nav{display:none}.tabs{display:flex}.grab{display:none}
@@ -140,7 +142,7 @@ body:not([data-v=docs]) .docs{display:none}
  .mainc .seg,.mainc .filt{display:none}
 }
 body.fopen .side .filt{display:block!important}
-@media (min-width:900px){#fbtn{display:none}}
+@media (min-width:900px){#fbtn,#fa2{display:none}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style><script>try{const t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script></head><body>
 <header><div class="hd"><div><h1 id="tit">Mantenimiento Salón del Reino y Vivienda</h1><p class="addr" id="dir">Purén 586, Chillán, Región de Ñuble.</p><p class="uso" id="nota">(Solo para uso del Comité de mantenimiento)</p><p class="sub" id="subt">Elige el mes para ver qué toca y quién lo hace.</p><p class="hola" id="hola" hidden><span id="holat"></span><button id="salir" type="button">Salir</button><button id="inst" type="button" hidden>Instalar app</button></p></div>
@@ -152,10 +154,10 @@ body.fopen .side .filt{display:block!important}
 <div class="lay">
 <aside class="side"><div class="seg" id="seg" role="group" aria-label="Recinto"><button data-r="Salón">Salón</button><button data-r="Vivienda">Vivienda</button><button data-r="">Ambos</button></div>
 <div class="yblk"><p class="yh" id="yh">Año 2027 · toca un mes</p><div class="yr" id="yr"></div></div>
-<details class="filt" id="filt"><summary>Filtros</summary><div><select id="who" aria-label="Responsable"><option value="">Todos los responsables</option></select><select id="cong" aria-label="Congregación"><option value="">Todas las congregaciones</option><option>Quilmo</option><option>Criollo Haitiano</option></select></div></details></aside>
+<details class="filt" id="filt"><summary>Filtros <small class="fa" id="fa1"></small></summary><div><select id="who" aria-label="Responsable"><option value="">Todos los responsables</option></select><select id="cong" aria-label="Congregación"><option value="">Todas las congregaciones</option><option>Quilmo</option><option>Criollo Haitiano</option></select></div></details></aside>
 <div class="mainc"><div class="seg" id="seg2" role="group" aria-label="Recinto" style="margin-bottom:10px"><button data-r="Salón">Salón</button><button data-r="Vivienda">Vivienda</button><button data-r="">Ambos</button></div>
 <p class="msg" id="msg" role="status">Cargando datos…</p>
-<div class="mhead"><h2 id="title"></h2><button class="chip" id="hoy" type="button">Este mes</button><button class="chip" id="fbtn" type="button">Filtros</button></div>
+<div class="mhead"><h2 id="title"></h2><button class="chip" id="hoy" type="button">Este mes</button><button class="chip" id="fbtn" type="button">Filtros</button><small class="fa" id="fa2"></small></div>
 <div class="sum" id="sum"></div>
 <div class="grid" id="list"></div>
 <h2 class="xh">Trabajos adicionales</h2><div id="extra"></div>
@@ -204,7 +206,7 @@ function render(){
  const ws=[...new Set(D.concat(X).map(d=>d.p).filter(Boolean))].sort();
  $('who').innerHTML='<option value="">Todos los responsables</option>'+ws.map(w=>`<option${w===st.p?' selected':''}>${esc(w)}</option>`).join('');
  $('cong').value=st.g;
- $('fbtn').textContent=st.p||st.g?'Filtros (activos)':'Filtros';
+ $('fbtn').textContent='Filtros';{const f=[st.p&&'Responsable: '+st.p,st.g&&'Congregación: '+st.g].filter(Boolean).join(' · ')||'Sin filtros aplicados';$('fa1').textContent='('+f+')';$('fa2').textContent=f}
  const n0=nF(st.m),L=mine(st.m)?D.filter(d=>vis(d)&&d.m.includes(st.m)):[];
  $('title').textContent=!n0?`${MF[st.m]} · sin fichas`:`${MF[st.m]} · ${L.length} ${L.length===1?'ficha':'fichas'}`;
  const lv=LIM[st.m];
