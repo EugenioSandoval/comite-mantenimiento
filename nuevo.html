@@ -7,7 +7,7 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eef3f4,#0c171a);--card:light-dark(#fff,#142429);--ink:light-dark(#0f2a30,#e6f0f1);--mute:light-dark(#53686d,#9db3b8);--pri:#045a6c;--pri2:light-dark(#045a6c,#5cc1d4);--line:light-dark(#d6e2e4,#24404a);--soft:light-dark(#e2f2f5,#183139);--warn:light-dark(#8a5a00,#ffc36b);--warnbg:light-dark(#fff1d6,#3b2a10);--ok:light-dark(#0b6b4f,#7fd6b4);--okbg:light-dark(#dff5ea,#143329);--jt:light-dark(#b4500a,#ffaa5c);--jtbg:light-dark(#fff5ea,#2a1f15);--q:#0b8a6b;--ch:#7a4cc2;--am:#2c6f9e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-#tema{align-self:flex-start;margin-left:auto;height:36px;padding:0 12px;border-radius:18px;border:1px solid #ffffff70;background:transparent;color:#fff;font-weight:700;cursor:pointer;white-space:nowrap}
+header{position:relative}#tema{position:absolute;top:10px;right:max(4vw,16px);width:40px;height:40px;padding:0;border-radius:50%;border:1px solid #ffffff70;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}h1{padding-right:48px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
@@ -282,7 +282,7 @@ hoja('Configuración').then(R=>{const cf={};R.slice(1).forEach(r=>{if(r[0])cf[r[
  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});}
 
 {const T={'':'Tema: automático',light:'Tema: claro',dark:'Tema: oscuro'},nx={'':'light',light:'dark',dark:''};
- const pon=()=>{const t=document.documentElement.dataset.theme||'';$('tema').textContent=(t==='dark'?'☾ ':t==='light'?'☀ ':'◐ ')+T[t].replace('Tema: ','');$('tema').title=T[t]+' (toca para cambiar)'};
+ const pon=()=>{const t=document.documentElement.dataset.theme||'';$('tema').innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'+(t==='dark'?'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="currentColor"/>':t==='light'?'<circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>':'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/>')+'</svg>';$('tema').title=T[t]+' (toca para cambiar)';$('tema').setAttribute('aria-label',T[t]+'. Toca para cambiar')};
  $('tema').addEventListener('click',()=>{const t=nx[document.documentElement.dataset.theme||''];if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;try{t?localStorage.setItem('tema',t):localStorage.removeItem('tema')}catch(e){};pon()});pon();}
 }
 </script></body></html>
