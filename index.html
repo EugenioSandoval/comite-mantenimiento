@@ -223,10 +223,10 @@ const vis=d=>inR(d,st.r)&&(!st.p||d.p===st.p);
 const nF=i=>D.filter(d=>inR(d,st.r)&&d.m.includes(i)).length;const limM=i=>!!st.g&&st.r!=='Vivienda'&&(LIM[i]===st.g||LIM[i]==='Ambas');const rel=i=>!st.g||(mine(i)&&nF(i)>0)||limM(i);const mine=i=>!st.g||!C[i]||C[i]===st.g||C[i]==='Ambas';
 function nrm(x){return String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase()}
 function pv(u){const m=String(u||'').match(/\/d\/([\w-]{20,})|[?&]id=([\w-]{20,})/);return m&&/drive\.google|docs\.google/.test(u)?'https://drive.google.com/file/d/'+(m[1]||m[2])+'/preview':(u||'')}
-function dl(u){const m=String(u||'').match(/\/d\/([\w-]{20,})|[?&]id=([\w-]{20,})/);return m?'https://drive.google.com/uc?export=download&id='+(m[1]||m[2]):(u||'')}
+function dl(u){const m=String(u||'').match(/\/d\/([\w-]{20,})|[?&]id=([\w-]{20,})/);return m?'https://drive.google.com/file/d/'+(m[1]||m[2])+'/view':(u||'')}
 function waNum(t){const d=String(t||'').replace(/\D/g,'');if(d.length<8)return'';return d.length>=11&&d.startsWith('56')?d:'569'+d.slice(-8)}
 function waMsg(n,tarea,mi,u,extra){const fin=new Date(ANIO,mi+1,0).getDate();
- return `Hola ${n}, el Comité de mantenimiento del Salón del Reino (Purén 586, Chillán) te asignó esta tarea:\n\n*${tarea}*\nFecha de ejecución: del 1 al ${fin} de ${MF[mi].toLowerCase()} de ${ANIO}.`+(extra?`\n${extra}`:'')+(u?`\n\nDescarga la ficha aquí:\n${dl(u)}`:'')+`\n\nCuando la termines, avísanos por este medio. ¡Gracias!`}
+ return `Hola ${n}, el Comité de mantenimiento del Salón del Reino (Purén 586, Chillán) te asignó esta tarea:\n\n*${tarea}*\nFecha de ejecución: del 1 al ${fin} de ${MF[mi].toLowerCase()} de ${ANIO}.`+(extra?`\n${extra}`:'')+(u?`\n\nVer la ficha (se abre en el navegador, se puede imprimir o descargar):\n${dl(u)}`:'')+`\n\nCuando la termines, avísanos por este medio. ¡Gracias!`}
 function waLink(t,msg){const n=waNum(t);return n?`https://wa.me/${n}?text=${encodeURIComponent(msg)}`:''}
 function wa(n,t,tarea,mi,u,extra){const h=waLink(t,waMsg(n,tarea,mi,u,extra));return h?`<a class="wa" href="${h}" target="_blank" rel="noopener">Enviar por WhatsApp</a>`:''}
 const tarea=d=>(d.c&&!/^Incluido/.test(d.c)?d.c+' ':'')+d.n+(d.r===J?' (Salón del Reino y vivienda)':d.r?' ('+(d.r==='Salón'?'Salón del Reino':d.r)+')':'');
