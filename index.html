@@ -148,30 +148,31 @@ body:not([data-v=docs]) .docs{display:none}
 body.fopen .side .filt{display:block!important}
 @media (min-width:900px){#fbtn,#fa2{display:none}}
 #print{display:none}
-@media print{@page{size:letter;margin:12mm}
+@media print{@page{size:letter landscape;margin:10mm}
  body{background:#fff!important;color:#10282e!important;padding:0!important}
  body>*:not(#print){display:none!important}
- #print{display:block;font:12.5px/1.4 "Source Sans 3",system-ui,sans-serif;color:#10282e}
+ #print{display:block;font:15px/1.4 "Source Sans 3",system-ui,sans-serif;color:#10282e}
  #print *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  #print .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:3px solid #045a6c;padding-bottom:6px;margin-bottom:10px}
- #print h1{margin:0;font-size:21px;color:#045a6c}#print .hd small{display:block;color:#53686d;font-size:11px}#print .t{font-size:15px;font-weight:800;white-space:nowrap}
+ #print h1{margin:0;font-size:28px;color:#045a6c}#print .hd small{display:block;color:#53686d;font-size:13px}#print .t{font-size:22px;font-weight:800;white-space:nowrap}
  #print section{break-inside:avoid;margin-bottom:12px}
  #print .mh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;background:#eef4f5;border-radius:6px;padding:5px 9px;margin-bottom:4px}
- #print .mh h2{margin:0 auto 0 0;font-size:16px}#print .mh span{font-size:11.5px}
- #print .pill{display:inline-block;padding:0 7px;border-radius:8px;color:#fff;font-weight:700;font-size:11px;background:#8a9a9e}
+ #print .mh h2{margin:0 auto 0 0;font-size:22px}#print .mh span{font-size:14px}
+ #print .pill{display:inline-block;padding:0 7px;border-radius:8px;color:#fff;font-weight:700;font-size:13px;background:#8a9a9e}
  #print .pill.q{background:#0b8a6b}#print .pill.ch{background:#7a4cc2}#print .pill.am{background:#2c6f9e}
- #print table{width:100%;border-collapse:collapse;font-size:12px}
- #print th{text-align:left;font-size:10.5px;color:#53686d;border-bottom:1px solid #c9d6d9;padding:3px 5px}
+ #print table{width:100%;border-collapse:collapse;font-size:17px}
+ #print th{text-align:left;font-size:13px;color:#53686d;border-bottom:1px solid #c9d6d9;padding:3px 5px}
  #print td,#print th{text-align:left;white-space:normal;min-width:0}
- #print td{border-bottom:1px solid #e3ebed;padding:4px 5px;vertical-align:top}
- #print td.c{font-weight:700;color:#045a6c;width:44px}#print td.p{width:150px}#print td.p i{color:#a06a00;font-style:normal}#print td.k{width:78px;text-align:center!important}
+ #print td{border-bottom:1px solid #c9d6d9;padding:7px 6px;vertical-align:top}
+ #print td.c{font-weight:700;color:#045a6c;width:60px}#print td.p{width:230px}#print td.p i{color:#a06a00;font-style:normal}#print td.k{width:120px;text-align:center!important}
  #print .box{display:inline-block;width:12px;height:12px;border:1.5px solid #6c7f84;border-radius:2px}
- #print .ln{display:inline-block;width:56px;border-bottom:1px solid #9aabaf;height:11px}
- #print tr.sec td{background:#f6f9f9;font-weight:700;font-size:11px;color:#53686d;padding:2px 5px}
- #print .jt{color:#b4500a;font-size:10.5px;font-weight:700}
- #print .ta{font-size:11.5px;margin-top:4px;padding:4px 7px;border-left:3px solid #f2a81d;background:#fffaf0}
- #print .free{font-size:12px;color:#0b6b4f;background:#eaf7f0;border-radius:6px;padding:5px 9px}
- #print .ft{margin-top:8px;border-top:1px solid #c9d6d9;padding-top:5px;font-size:10.5px;color:#53686d;display:flex;justify-content:space-between;gap:10px}
+ #print .ln{display:inline-block;width:90px;border-bottom:1px solid #9aabaf;height:11px}
+ #print tr.sec td{background:#f6f9f9;font-weight:700;font-size:13px;color:#53686d;padding:2px 5px}
+ #print .jt{color:#b4500a;font-size:13px;font-weight:700}
+ #print .ta{font-size:15px;margin-top:4px;padding:4px 7px;border-left:3px solid #f2a81d;background:#fffaf0}
+ #print .lim{font-size:15px;padding:5px 10px;margin-bottom:5px;border-radius:6px;background:#eef1f2;border-left:6px solid #8a9a9e}#print .lim.q{background:#e3f4ee;border-color:#0b8a6b}#print .lim.ch{background:#efe7fa;border-color:#7a4cc2}#print .lim.am{background:#e3eef7;border-color:#2c6f9e}
+ #print .free{font-size:15px;color:#0b6b4f;background:#eaf7f0;border-radius:6px;padding:5px 9px}
+ #print .ft{margin-top:10px;border-top:2px solid #045a6c;padding-top:6px;font-size:14px;color:#53686d;display:flex;justify-content:space-between;gap:10px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style><script>try{const t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script></head><body>
@@ -338,13 +339,13 @@ hoja('Configuración').then(R=>{const cf={};R.slice(1).forEach(r=>{if(r[0])cf[r[
 
 function imprimir(){const t=Math.floor(st.m/3),ms=[t*3,t*3+1,t*3+2],viv=st.r==='Vivienda',hoy=new Date();
  const pl=v=>`<span class="pill ${CL(v)}">${esc(v?CN(v):'Por definir')}</span>`;
- const row=d=>{const a=asgOf(d,d._m),n=a?a.n:d.p;return `<tr><td class="c">${esc(d.c)}</td><td>${esc(d.n)}${d.r===J?' <span class="jt">· salón y vivienda</span>':''}</td><td class="p">${n?esc(n):'<i>sin asignar</i> <span class="ln"></span>'}</td><td class="k">${MF[d._m]}</td><td class="k"><span class="box"></span></td></tr>`};
- const fil=[st.r?'Recinto: '+st.r:'Recinto: salón y vivienda',st.p&&'Responsable: '+st.p,st.g&&'Congregación: '+st.g].filter(Boolean).join(' · ');
+ const row=d=>{const a=asgOf(d,d._m),n=a?a.n:d.p;return `<tr><td class="c">${esc(d.c)}</td><td>${esc(d.n)}${d.r===J?' <span class="jt">· salón y vivienda</span>':''}</td><td class="p">${n?esc(n):'<i>sin asignar</i> <span class="ln"></span>'}</td><td class="k"><span class="ln"></span></td><td class="k"><span class="ln"></span></td></tr>`};
+ const fil=[viv?'Vivienda (superintendente de circuito)':'Salón del Reino',st.p&&'Responsable: '+st.p,st.g&&'Congregación: '+st.g].filter(Boolean).join(' · ');
  const mes=m=>{const fin=new Date(ANIO,m+1,0).getDate(),own=mine(m),L=own?D.filter(d=>vis(d)&&d.m.includes(m)).map(d=>Object.assign({},d,{_m:m})):[];
-  const S=L.filter(d=>d.r!=='Vivienda'),V=L.filter(d=>d.r==='Vivienda'),XL=X.filter(x=>x.mi===m&&vis(x)&&own),n0=nF(m);
-  const tab=S.length||V.length?`<table><thead><tr><th>Código</th><th>Ficha</th><th>Responsable</th><th style="text-align:center">Mes</th><th style="text-align:center">Hecho</th></tr></thead><tbody>${S.length&&!viv?`<tr class="sec"><td colspan="5">Salón del Reino</td></tr>`:''}${S.map(row).join('')}${V.length?`<tr class="sec"><td colspan="5">Vivienda (superintendente de circuito)</td></tr>${V.map(row).join('')}`:''}</tbody></table>`:(!n0?'<div class="free">✅ Mes sin fichas de mantenimiento.</div>':!own?`<div class="free" style="background:#f3f5f6;color:#53686d">Las fichas de este mes están a cargo de ${esc(C[m])}.</div>`:'<div class="free" style="background:#f3f5f6;color:#53686d">No hay fichas con los filtros elegidos.</div>');
-  return `<section><div class="mh"><h2>${MF[m]}</h2><span>📋 Fichas: ${!n0?'—':viv&&D.some(d=>d.r==='Vivienda'&&d.m.includes(m))?'Superintendente de circuito':pl(C[m])}</span>${viv?'':`<span>🧹 Limpieza: ${LIM[m]==='Ninguna'?'Ninguna':pl(LIM[m])}${LIMN[m]&&!/^todo el mes/i.test(LIMN[m])?' · '+esc(LIMN[m]):''}</span>`}<span>Plazo: 1 al ${fin} de ${MF[m].toLowerCase()}</span></div>${tab}${XL.map(x=>`<div class="ta"><b>Trabajo adicional:</b> ${esc(x.n)} (${esc(x.r)}) · Responsable: ${x.p?esc(x.p):'sin asignar'}${x.o?' · '+esc(x.o):''}</div>`).join('')}</section>`};
- $('print').innerHTML=`<div class="hd"><div><h1>Programa de mantenimiento</h1><small>${esc($('tit').textContent)} · ${esc($('dir').textContent)}</small><small>${esc(fil)}</small></div><div class="t">${MF[ms[0]]} – ${MF[ms[2]]} ${ANIO}</div></div>${ms.map(mes).join('')}<div class="ft"><span>Q = Quilmo · CH = Criollo Haitiano · Al terminar una ficha, marcar Hecho y avisar al comité.</span><span>Impreso el ${hoy.getDate()}-${hoy.getMonth()+1}-${hoy.getFullYear()}</span></div>`;
+  const S=L.filter(d=>d.r!=='Vivienda'),V=viv?L.filter(d=>d.r==='Vivienda'):[],XL=X.filter(x=>x.mi===m&&vis(x)&&own),n0=nF(m);
+  const tab=S.length||V.length?`<table><thead><tr><th>Código</th><th>Ficha</th><th>Responsable</th><th style="text-align:center">Fecha realizada</th><th style="text-align:center">Iniciales</th></tr></thead><tbody>${S.length&&!viv?`<tr class="sec"><td colspan="5">Salón del Reino</td></tr>`:''}${S.map(row).join('')}${V.length?`<tr class="sec"><td colspan="5">Vivienda (superintendente de circuito)</td></tr>${V.map(row).join('')}`:''}</tbody></table>`:(!n0?'<div class="free">✅ Mes sin fichas de mantenimiento.</div>':!own?`<div class="free" style="background:#f3f5f6;color:#53686d">Las fichas de este mes están a cargo de ${esc(C[m])}.</div>`:'<div class="free" style="background:#f3f5f6;color:#53686d">No hay fichas con los filtros elegidos.</div>');
+  return `<section><div class="mh"><h2>${MF[m]}</h2><span>📋 Fichas: ${!n0?'—':viv&&D.some(d=>d.r==='Vivienda'&&d.m.includes(m))?'Superintendente de circuito':pl(C[m])}</span><span>Plazo: 1 al ${fin} de ${MF[m].toLowerCase()}</span></div>${viv?'':`<div class="lim ${LIM[m]==='Ninguna'?'':CL(LIM[m])}">🧹 Limpieza mensual: <b>${LIM[m]==='Ninguna'?'ninguna':esc(LIM[m]?CN(LIM[m]):'por definir')}</b>${LIMN[m]&&!/^todo el mes/i.test(LIMN[m])?' · '+esc(LIMN[m]):''}</div>`}${tab}${XL.map(x=>`<div class="ta"><b>Trabajo adicional:</b> ${esc(x.n)} (${esc(x.r)}) · Responsable: ${x.p?esc(x.p):'sin asignar'}${x.o?' · '+esc(x.o):''}</div>`).join('')}</section>`};
+ $('print').innerHTML=`<div class="hd"><div><h1>Programa de mantenimiento</h1><small>${esc($('tit').textContent)} · ${esc($('dir').textContent)}</small><small>${esc(fil)}</small></div><div class="t">${MF[ms[0]]} – ${MF[ms[2]]} ${ANIO}</div></div>${ms.map(mes).join('')}<div class="ft"><span>Al terminar una ficha, anotar la fecha y sus iniciales, y avisar al comité.<br><b>Problemas o dudas:</b> Eugenio Sandoval, Coordinador de mantenimiento</span><span style="text-align:right;white-space:nowrap">Actualizado al ${hoy.getDate()}-${hoy.getMonth()+1}-${hoy.getFullYear()}</span></div>`;
  print()}
 $('imp').addEventListener('click',imprimir);
 }
