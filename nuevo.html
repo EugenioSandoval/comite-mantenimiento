@@ -6,6 +6,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eef3f4,#0c171a);--card:light-dark(#fff,#142429);--ink:light-dark(#0f2a30,#e6f0f1);--mute:light-dark(#53686d,#9db3b8);--pri:#045a6c;--pri2:light-dark(#045a6c,#5cc1d4);--line:light-dark(#d6e2e4,#24404a);--soft:light-dark(#e2f2f5,#183139);--warn:light-dark(#8a5a00,#ffc36b);--warnbg:light-dark(#fff1d6,#3b2a10);--ok:light-dark(#0b6b4f,#7fd6b4);--okbg:light-dark(#dff5ea,#143329);--jt:light-dark(#b4500a,#ffaa5c);--jtbg:light-dark(#fff5ea,#2a1f15);--q:#0b8a6b;--ch:#7a4cc2;--am:#2c6f9e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+#tema{align-self:flex-start;margin-left:auto;height:36px;padding:0 12px;border-radius:18px;border:1px solid #ffffff70;background:transparent;color:#fff;font-weight:700;cursor:pointer;white-space:nowrap}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
@@ -135,9 +137,9 @@ body:not([data-v=docs]) .docs{display:none}
 body.fopen .side .filt{display:block!important}
 @media (min-width:900px){#fbtn{display:none}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style></head><body>
+</style><script>try{const t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script></head><body>
 <header><div class="hd"><div><h1 id="tit">Mantenimiento Salón del Reino y Vivienda</h1><p class="addr" id="dir">Purén 586, Chillán, Región de Ñuble.</p><p class="uso" id="nota">(Solo para uso del Comité de mantenimiento)</p><p class="sub" id="subt">Elige el mes para ver qué toca y quién lo hace.</p><p class="hola" id="hola" hidden><span id="holat"></span><button id="salir" type="button">Salir</button><button id="inst" type="button" hidden>Instalar app</button></p></div>
-<nav class="tabs" id="tabs" role="tablist"><button role="tab" data-v="cal">Calendario</button><button role="tab" data-v="docs">Documentos</button></nav></div></header>
+<button id="tema" type="button" aria-label="Cambiar tema"></button><nav class="tabs" id="tabs" role="tablist"><button role="tab" data-v="cal">Calendario</button><button role="tab" data-v="docs">Documentos</button></nav></div></header>
 <div class="mbar"><nav class="months" id="months" aria-label="Meses"></nav><div class="mleg"><span><i style="background:#ffd27a;color:#3a2600">n</i>Fichas</span><span><i style="background:#b9e3ff;color:#0b3550">n</i>Trabajos adicionales</span></div></div>
 <main>
 <form class="login" id="loginbox" hidden><label for="code"><b>Ingresa tu código de acceso</b></label><input id="code" autocomplete="off" required><button class="btn" type="submit">Entrar</button><p class="err" id="lerr"></p><p style="font-size:14px;color:var(--mute);margin:0">Si no tienes código, pídelo al coordinador del comité de mantenimiento.</p></form>
@@ -278,5 +280,9 @@ hoja('Configuración').then(R=>{const cf={};R.slice(1).forEach(r=>{if(r[0])cf[r[
  addEventListener('appinstalled',()=>{$('inst').hidden=true});
  $('inst').addEventListener('click',()=>{if(ev){ev.prompt();ev.userChoice.finally(()=>{ev=null;$('inst').hidden=true})}else $('ios').showModal()});
  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});}
+
+{const T={'':'Tema: automático',light:'Tema: claro',dark:'Tema: oscuro'},nx={'':'light',light:'dark',dark:''};
+ const pon=()=>{const t=document.documentElement.dataset.theme||'';$('tema').textContent=(t==='dark'?'☾ ':t==='light'?'☀ ':'◐ ')+T[t].replace('Tema: ','');$('tema').title=T[t]+' (toca para cambiar)'};
+ $('tema').addEventListener('click',()=>{const t=nx[document.documentElement.dataset.theme||''];if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;try{t?localStorage.setItem('tema',t):localStorage.removeItem('tema')}catch(e){};pon()});pon();}
 }
 </script></body></html>
