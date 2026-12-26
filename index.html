@@ -216,7 +216,7 @@ const SHEET='1ewxHi_5G7WMm2sR2et9OlJ20CI2X-u-3xouce35Wl6g',ANIO=2027;
 /* Formulario de Google que guarda las asignaciones en la planilla */
 const FORM={url:'https://docs.google.com/forms/d/e/1FAIpQLScqTiQVbme5Lc9MPbbS2BLKjc9HKpZ9kmW-QUBRHLUp1rygsQ/formResponse',mes:'entry.15554902',recinto:'entry.1762820564',ficha:'entry.2145384115',nombre:'entry.665790602',celular:'entry.1494524456',estado:'entry.1280358364',por:'entry.894034523',hoja:'Respuestas de formulario 1'};
 /* true = el celular también se guarda en la planilla (que se puede leer con el enlace); false = queda solo en el equipo de quien asigna */
-const GUARDA_CEL=false;/* planilla del comité y año del calendario */
+const GUARDA_CEL=true;/* planilla del comité y año del calendario */
 let D=[];
 const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let YO='',NR={},TELL={};try{TELL=JSON.parse(localStorage.getItem('tel27')||'{}')}catch(e){}
